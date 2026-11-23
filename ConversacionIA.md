@@ -209,3 +209,336 @@ Por eso, en nuestro proyecto tenemos:
 - Academy: `belongsTo(User::class)` y `hasMany(Course::class)`.
 - Course: `belongsTo(Academy::class)` y `belongsToMany(Student::class)`.
 - Student: `belongsToMany(Course::class)`.
+
+---
+
+# YO:
+Ahora vamos a empezar con la autenticacion con Laravel Sanctum. Que tengo que modificar en el modelo User para poder generar tokens de acceso?
+
+# CHATGPT:
+Primero tenemos que preparar el modelo `User` para trabajar con Sanctum.
+
+Para ello, debemos importar el trait `HasApiTokens`:
+
+```php
+use Laravel\Sanctum\HasApiTokens;
+```
+
+Y añadirlo a los traits de la clase:
+
+```php
+use HasApiTokens, HasFactory, Notifiable;
+```
+
+Esto permitirá utilizar el método `createToken()` para generar tokens de acceso cuando un usuario se registre o inicie sesión.
+
+Además, mantendremos el resto de la configuración del modelo, incluida la protección de los campos `password` y `remember_token`.
+
+---
+
+# YO:
+He añadido HasApiTokens al modelo User. Asi esta bien?
+```php
+<?php
+
+namespace App\Models;
+
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Sanctum\HasApiTokens;
+
+#[Fillable(['name', 'email', 'password'])]
+#[Hidden(['password', 'remember_token'])]
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable;
+
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
+    }
+
+    public function academies(): HasMany
+    {
+        return $this->hasMany(Academy::class);
+    }
+}
+```
+
+# CHATGPT:
+Sí. El modelo está correctamente preparado para Sanctum.
+
+Con esta modificación ya podemos generar tokens mediante:
+
+```php
+$token = $user->createToken('token_de_acceso')->plainTextToken;
+```
+
+El siguiente paso es crear un controlador para gestionar el registro, el inicio de sesión y el cierre de sesión de los usuarios.
+
+---
+
+# YO:
+Como creo el controlador que va a gestionar la autenticacion?
+
+# CHATGPT:
+Podemos crearlo desde la terminal utilizando Artisan:
+
+```bash
+./vendor/bin/sail artisan make:controller AuthController
+```
+
+Este controlador contendrá tres métodos:
+
+- `register()`: registrar un usuario y generar su token.
+- `login()`: comprobar sus credenciales y generar un token.
+- `logout()`: cerrar la sesión y eliminar el token utilizado.
+
+---
+
+# YO:
+He ejecutado el comando y el controlador se ha creado correctamente.
+
+```bash
+alvlo@Alvaroloz05:~/proyectos/GestionAcademiasCursos$ ./vendor/bin/sail artisan make:controller AuthController
+
+   INFO  Controller [app/Http/Controllers/AuthController.php] created successfully.  
+
+alvlo@Alvaroloz05:~/proyectos/GestionAcademiasCursos$ 
+```
+
+Que codigo tengo que poner?
+
+# CHATGPT:
+Vamos a empezar por el método `register()`, que permitirá registrar nuevos usuarios.
+
+En `app/Http/Controllers/AuthController.php` añadimos el siguiente código:
+
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\User;
+
+class AuthController extends Controller
+{
+    public function register(Request $request)
+    {
+        $request->validate([
+            'name'      => 'required|string|max:255',
+            'email'     => 'required|email|unique:users',
+            'password'  => 'required|min:8',
+        ]);
+
+        $user = User::create([
+            'name'      => $request->name,
+            'email'     => $request->email,
+            'password'  => $request->password,
+        ]);
+
+        $token = $user->createToken('token_de_acceso')->plainTextToken;
+
+        return response()->json([
+            'message'   => 'Usuario registrado correctamente',
+            'user'      => $user,
+            'token'     => $token,
+        ], 201);
+    }
+}
+```
+
+Este método realiza varias operaciones:
+
+1. Valida los datos recibidos mediante la petición.
+2. Comprueba que el correo electrónico no esté registrado.
+3. Crea el usuario en la base de datos.
+4. Genera un token de acceso mediante Sanctum.
+5. Devuelve una respuesta JSON con los datos del usuario y el token.
+
+También aprovechamos la configuración que ya tenemos en el modelo `User`:
+
+```php
+'password' => 'hashed',
+```
+
+De esta forma, Laravel cifra automáticamente la contraseña al guardarla.
+
+El código de estado `201` indica que el usuario se ha creado correctamente (*Created*).
+
+---
+
+---
+
+# YO:
+Ya tenemos añadido el metodo register. Como añadimos el inicio de sesión?
+
+# CHATGPT:
+Ahora vamos a implementar `login()`, que permitirá comprobar las credenciales de un usuario y generar un token de acceso.
+
+Primero importamos la clase `Hash`:
+
+```php
+use Illuminate\Support\Facades\Hash;
+```
+
+Después añadimos el método a `AuthController`:
+
+```php
+public function login(Request $request)
+{
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
+
+    $user = User::where('email', $request->email)->first();
+
+    if (!$user || !Hash::check($request->password, $user->password)) {
+        return response()->json([
+            'message' => 'Credenciales incorrectas'
+        ], 401);
+    }
+
+    $token = $user->createToken('token_de_acceso')->plainTextToken;
+
+    return response()->json([
+        'message' => 'Inicio de sesión correcto',
+        'user' => $user,
+        'token' => $token
+    ], 200);
+}
+```
+
+Este método realiza las siguientes operaciones:
+
+1. Valida el correo electrónico y la contraseña.
+2. Busca al usuario en la base de datos.
+3. Comprueba que la contraseña introducida coincide con la contraseña almacenada mediante `Hash::check()`.
+4. Si las credenciales son incorrectas, devuelve un error `401 Unauthorized`.
+5. Si son correctas, genera un nuevo token de acceso con Sanctum y devuelve los datos del usuario.
+
+---
+
+# YO:
+Como puedo comprobar que funcionan los metodos register y login?
+
+# CHATGPT:
+Podemos realizar las pruebas utilizando Postman.
+
+Para comprobar el registro, creamos una petición:
+
+- Método: `POST`.
+- URL: `http://localhost/api/register`.
+- Body → raw → JSON.
+
+```json
+{
+    "name": "Alvaro",
+    "email": "alvaro@example.com",
+    "password": "12345678"
+}
+```
+
+Al enviar la petición recibimos `201 Created`, confirmando que el usuario se ha registrado correctamente y que Sanctum ha generado un token.
+
+Después probamos el inicio de sesión:
+
+- Método: `POST`.
+- URL: `http://localhost/api/login`.
+- Body → raw → JSON.
+
+```json
+{
+    "email": "alvaro@example.com",
+    "password": "12345678"
+}
+```
+
+La respuesta obtenida fue `200 OK`, con el mensaje de inicio de sesión correcto, los datos del usuario y un nuevo token.
+
+De esta manera comprobamos que tanto el registro como el inicio de sesión funcionan correctamente.
+
+---
+
+# YO:
+Funciona el registro y el inicio de sesión. Como añadimos el cierre de sesion?
+
+# CHATGPT:
+Para cerrar la sesión utilizaremos el método `logout()`.
+
+Este método eliminará el token que está utilizando actualmente el usuario.
+
+Añadimos el siguiente código a `AuthController`:
+
+```php
+public function logout(Request $request)
+{
+    $request->user()->currentAccessToken()->delete();
+
+    return response()->json([
+        'message' => 'Sesión cerrada correctamente'
+    ], 200);
+}
+```
+
+`currentAccessToken()` permite obtener el token utilizado en la petición actual y `delete()` lo elimina.
+
+También debemos registrar la ruta en `routes/api.php`:
+
+```php
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth:sanctum');
+```
+
+Es importante utilizar el middleware `auth:sanctum`, ya que solamente los usuarios autenticados deben poder cerrar su sesión.
+
+---
+
+# YO:
+Como compruebo que el cierre de sesion funciona correctamente?
+
+# CHATGPT:
+Podemos hacerlo mediante Postman.
+
+Creamos una petición con estos datos:
+
+- Método: `POST`.
+- URL: `http://localhost/api/logout`.
+- Authorization → Bearer Token.
+- Introducimos el token obtenido al iniciar sesión.
+
+Al enviar la petición recibimos:
+
+```json
+{
+    "message": "Sesión cerrada correctamente"
+}
+```
+
+El código de respuesta fue `200 OK`.
+
+Esto confirma que el método `logout()` ha funcionado y que el token utilizado se ha eliminado.
+
+---
+
+# YO:
+Hemos terminado el apartado de autenticación con Laravel Sanctum?
+
+# CHATGPT:
+Sí. Hemos implementado y probado las tres operaciones principales de autenticación:
+
+- `register()`: registra un usuario y genera un token de acceso.
+- `login()`: comprueba las credenciales y genera un nuevo token.
+- `logout()`: elimina el token utilizado para cerrar la sesión.
+
+También hemos configurado las rutas correspondientes en `routes/api.php` y utilizado el middleware `auth:sanctum` para proteger el cierre de sesión.
