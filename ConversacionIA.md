@@ -307,13 +307,11 @@ Este controlador contendrá tres métodos:
 # YO:
 He ejecutado el comando y el controlador se ha creado correctamente.
 
-```bash
 alvlo@Alvaroloz05:~/proyectos/GestionAcademiasCursos$ ./vendor/bin/sail artisan make:controller AuthController
 
    INFO  Controller [app/Http/Controllers/AuthController.php] created successfully.  
 
 alvlo@Alvaroloz05:~/proyectos/GestionAcademiasCursos$ 
-```
 
 Que codigo tengo que poner?
 
@@ -542,3 +540,17 @@ Sí. Hemos implementado y probado las tres operaciones principales de autenticac
 - `logout()`: elimina el token utilizado para cerrar la sesión.
 
 También hemos configurado las rutas correspondientes en `routes/api.php` y utilizado el middleware `auth:sanctum` para proteger el cierre de sesión.
+
+---
+
+# YO:
+Como era el comando para crear en controlador API para Academias?
+
+# CHATGPT:
+Para crear un controlador preparado para trabajar con una API REST utilizaremos Artisan con la opción --api:
+
+```bash
+./vendor/bin/sail artisan make:controller AcademyController --api
+```
+
+Esta opción genera los métodos necesarios para las operaciones CRUD, sin incluir `create()` ni `edit()`, ya que esos métodos están relacionados con formularios y vistas HTML.
