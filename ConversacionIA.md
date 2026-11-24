@@ -554,3 +554,214 @@ Para crear un controlador preparado para trabajar con una API REST utilizaremos 
 ```
 
 Esta opción genera los métodos necesarios para las operaciones CRUD, sin incluir `create()` ni `edit()`, ya que esos métodos están relacionados con formularios y vistas HTML.
+
+---
+
+# YO:
+
+Vamos a comprobar que funciona el CRUD de Academies con Postmam
+
+# CHATGPT:
+
+Vamos a realizar las pruebas utilizando Postman. Para acceder a las rutas de Academies necesitamos iniciar sesión previamente y utilizar el token de Sanctum.
+
+## 1. Consultar todas las academias
+
+Creamos una petición:
+
+- Método: `GET`.
+- URL: `http://localhost/api/academies`.
+- Authorization: Bearer Token.
+
+Al principio recibimos una respuesta `200 OK` con un array vacío:
+
+```json
+[]
+```
+
+Esto confirma que la ruta funciona y que todavía no hay academias registradas.
+
+## 2. Crear una academia
+
+Creamos una petición:
+
+- Método: `POST`.
+- URL: `http://localhost/api/academies`.
+- Authorization: Bearer Token.
+- Body → raw → JSON.
+
+```json
+{
+    "name": "Academia de Prueba",
+    "description": "Academia para probar nuestra API REST",
+    "address": "Calle Mayor 15, Almería",
+    "phone": "600123456",
+    "email": "academia@prueba.com"
+}
+```
+
+Recibimos `201 Created`, con los datos de la academia creada.
+
+También comprobamos que `user_id` se asigna automáticamente al usuario autenticado.
+
+## 3. Consultar una academia concreta
+
+Creamos una petición:
+
+- Método: `GET`.
+- URL: `http://localhost/api/academies/1`.
+- Authorization: Bearer Token.
+
+Recibimos `200 OK` con los datos de la academia.
+
+Esto confirma que podemos consultar una academia mediante su identificador.
+
+## 4. Actualizar una academia
+
+Creamos una petición:
+
+- Método: `PUT`.
+- URL: `http://localhost/api/academies/1`.
+- Authorization: Bearer Token.
+- Body → raw → JSON.
+
+```json
+{
+    "name": "Academia de Prueba Actualizada",
+    "description": "Descripción actualizada de nuestra academia",
+    "address": "Avenida del Mediterráneo 20, Almería",
+    "phone": "611223344",
+    "email": "actualizada@prueba.com"
+}
+```
+
+Recibimos `200 OK` con los datos actualizados.
+
+También comprobamos que el `user_id` sigue siendo el mismo y que `updated_at` se ha actualizado.
+
+## 5. Eliminar una academia
+
+Creamos una petición:
+
+- Método: `DELETE`.
+- URL: `http://localhost/api/academies/1`.
+- Authorization: Bearer Token.
+
+No necesitamos enviar ningún Body.
+
+Recibimos `200 OK`:
+
+```json
+{
+    "message": "Academia eliminada correctamente"
+}
+```
+
+Esto confirma que podemos eliminar una academia cuando somos sus propietarios.
+
+## 6. Comprobar los permisos entre usuarios
+
+Para comprobar que un usuario no puede modificar ni eliminar academias de otro, registramos un segundo usuario.
+
+Creamos una petición:
+
+- Método: `POST`.
+- URL: `http://localhost/api/register`.
+- Body → raw → JSON.
+
+```json
+{
+    "name": "Segundo Usuario",
+    "email": "segundo@example.com",
+    "password": "12345678",
+    "password_confirmation": "12345678"
+}
+```
+
+Recibimos `201 Created`, junto con los datos del usuario y su token de acceso.
+
+Después volvemos a utilizar el primer usuario para crear una academia:
+
+```json
+{
+    "name": "Academia del Usuario 1",
+    "description": "Academia para probar permisos",
+    "address": "Almería",
+    "phone": "600123456",
+    "email": "academia1@example.com"
+}
+```
+
+Recibimos `201 Created`. La academia tiene el identificador `2` y pertenece al usuario `1`.
+
+### 6.1. Intentar modificar una academia ajena
+
+Cambiamos el token de Postman por el del segundo usuario.
+
+Creamos una petición:
+
+- Método: `PUT`.
+- URL: `http://localhost/api/academies/2`.
+- Authorization: Bearer Token del usuario 2.
+- Body → raw → JSON.
+
+```json
+{
+    "name": "Academia modificada por usuario 2"
+}
+```
+
+Recibimos `403 Forbidden`:
+
+```json
+{
+    "message": "No tienes permiso para modificar esta academia"
+}
+```
+
+Esto confirma que un usuario no puede modificar academias que pertenecen a otro usuario.
+
+### 6.2. Intentar eliminar una academia ajena
+
+Sin cambiar el token del segundo usuario, creamos otra petición:
+
+- Método: `DELETE`.
+- URL: `http://localhost/api/academies/2`.
+- Authorization: Bearer Token del usuario 2.
+
+Recibimos `403 Forbidden`:
+
+```json
+{
+    "message": "No tienes permiso para eliminar esta academia"
+}
+```
+
+Esto confirma que un usuario tampoco puede eliminar academias que no le pertenecen.
+
+---
+
+# YO:
+
+Hemos terminado las comprobaciones de Postman?
+
+# CHATGPT:
+
+Sí. Hemos comprobado mediante Postman todas las operaciones CRUD y las restricciones de autorización.
+
+Los resultados obtenidos han sido:
+
+| Comprobación | Código HTTP |
+|---|---|
+| Listar academias | `200 OK` |
+| Crear academia | `201 Created` |
+| Consultar academia | `200 OK` |
+| Actualizar academia propia | `200 OK` |
+| Eliminar academia propia | `200 OK` |
+| Registrar segundo usuario | `201 Created` |
+| Modificar academia ajena | `403 Forbidden` |
+| Eliminar academia ajena | `403 Forbidden` |
+
+Con estas pruebas verificamos que el CRUD de Academies funciona y que solamente los propietarios pueden modificar o eliminar sus propias academias.
+
+---
