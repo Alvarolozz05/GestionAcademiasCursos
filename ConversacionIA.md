@@ -765,3 +765,202 @@ Los resultados obtenidos han sido:
 Con estas pruebas verificamos que el CRUD de Academies funciona y que solamente los propietarios pueden modificar o eliminar sus propias academias.
 
 ---
+
+# YO:
+
+Vamos a comprobar que funciona el CRUD de Courses con Postman.
+
+# CHATGPT:
+
+Vamos a realizar las pruebas utilizando Postman. Para acceder a las rutas de Courses necesitamos iniciar sesión previamente y utilizar el token de Sanctum.
+
+## 1. Consultar todos los cursos
+
+Creamos una petición:
+
+- Método: `GET`.
+- URL: `http://localhost/api/courses`.
+- Authorization: Bearer Token.
+
+Recibimos `200 OK` con un array vacío:
+
+```json
+[]
+```
+
+Esto confirma que la ruta funciona correctamente y que todavía no hay cursos registrados.
+
+## 2. Crear un curso
+
+Creamos una petición:
+
+- Método: `POST`.
+- URL: `http://localhost/api/courses`.
+- Authorization: Bearer Token.
+- Body → raw → JSON.
+
+```json
+{
+    "academy_id": 2,
+    "name": "Desarrollo Web con Laravel",
+    "description": "Curso de desarrollo de aplicaciones web utilizando Laravel",
+    "start_date": "2026-12-01",
+    "end_date": "2027-03-01",
+    "capacity": 25
+}
+```
+
+Recibimos `201 Created` con los datos del curso creado.
+
+El curso obtiene automáticamente el identificador `1` y queda asociado a la academia `2`.
+
+## 3. Consultar un curso concreto
+
+Creamos una petición:
+
+- Método: `GET`.
+- URL: `http://localhost/api/courses/1`.
+- Authorization: Bearer Token.
+
+Recibimos `200 OK` con los datos del curso.
+
+Esto confirma que podemos consultar un curso mediante su identificador.
+
+## 4. Actualizar un curso
+
+Creamos una petición:
+
+- Método: `PUT`.
+- URL: `http://localhost/api/courses/1`.
+- Authorization: Bearer Token.
+- Body → raw → JSON.
+
+```json
+{
+    "name": "Desarrollo Web con Laravel 13",
+    "description": "Curso actualizado de desarrollo de aplicaciones web con Laravel 13",
+    "start_date": "2026-12-01",
+    "end_date": "2027-04-01",
+    "capacity": 30
+}
+```
+
+Recibimos `200 OK` con los datos actualizados.
+
+También comprobamos que `academy_id` permanece igual y que `updated_at` se ha actualizado.
+
+## 5. Eliminar un curso
+
+Creamos una petición:
+
+- Método: `DELETE`.
+- URL: `http://localhost/api/courses/1`.
+- Authorization: Bearer Token.
+
+No necesitamos enviar ningún Body.
+
+Recibimos `200 OK`:
+
+```json
+{
+    "message": "Curso eliminado correctamente"
+}
+```
+
+Esto confirma que podemos eliminar un curso cuando somos propietarios de la academia a la que pertenece.
+
+## 6. Comprobar los permisos entre usuarios
+
+Para comprobar que un usuario no puede modificar ni eliminar cursos de academias ajenas, volvemos a crear un curso utilizando el token del primer usuario.
+
+Creamos una petición:
+
+- Método: `POST`.
+- URL: `http://localhost/api/courses`.
+- Authorization: Bearer Token del usuario 1.
+- Body → raw → JSON.
+
+```json
+{
+    "academy_id": 2,
+    "name": "Curso para comprobar permisos",
+    "description": "Curso para probar la autorización entre usuarios",
+    "start_date": "2026-12-01",
+    "end_date": "2027-03-01",
+    "capacity": 20
+}
+```
+
+Recibimos `201 Created`. El curso tiene el identificador `2` y pertenece a la academia `2` del usuario `1`.
+
+### 6.1. Intentar modificar un curso ajeno
+
+Cambiamos el token de Postman por el del segundo usuario.
+
+Creamos una petición:
+
+- Método: `PUT`.
+- URL: `http://localhost/api/courses/2`.
+- Authorization: Bearer Token del usuario 2.
+- Body → raw → JSON.
+
+```json
+{
+    "name": "Curso modificado por usuario 2"
+}
+```
+
+Recibimos `403 Forbidden`:
+
+```json
+{
+    "message": "No tienes permisos para modificar este curso"
+}
+```
+
+Esto confirma que un usuario no puede modificar cursos pertenecientes a academias de otros usuarios.
+
+### 6.2. Intentar eliminar un curso ajeno
+
+Sin cambiar el token del segundo usuario, creamos otra petición:
+
+- Método: `DELETE`.
+- URL: `http://localhost/api/courses/2`.
+- Authorization: Bearer Token del usuario 2.
+
+Recibimos `403 Forbidden`:
+
+```json
+{
+    "message": "No tienes permisos para eliminar este curso"
+}
+```
+
+Esto confirma que un usuario tampoco puede eliminar cursos que pertenecen a academias de otros usuarios.
+
+---
+
+# YO:
+
+Hemos terminado las comprobaciones de Postman?
+
+# CHATGPT:
+
+Sí. Hemos comprobado mediante Postman las operaciones CRUD de Courses y las restricciones de autorización.
+
+Los resultados obtenidos han sido:
+
+| Comprobación | Código HTTP |
+|---|---|
+| Listar cursos | `200 OK` |
+| Crear curso | `201 Created` |
+| Consultar curso | `200 OK` |
+| Actualizar curso propio | `200 OK` |
+| Eliminar curso propio | `200 OK` |
+| Crear curso en academia propia | `201 Created` |
+| Modificar curso ajeno | `403 Forbidden` |
+| Eliminar curso ajeno | `403 Forbidden` |
+
+Con estas pruebas verificamos que el CRUD de Courses funciona y que solamente los propietarios de las academias pueden modificar o eliminar sus cursos.
+
+---
