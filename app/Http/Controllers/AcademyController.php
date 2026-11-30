@@ -105,4 +105,19 @@ class AcademyController extends Controller
             'message'   => 'Academia eliminada correctamente'
         ], 200);
     }
+
+    public function courses(string $id)
+    {
+        $academy = Academy::find($id);
+
+        if (!$academy) {
+            return response()->json([
+                'message'   => 'Academia no encontrada'
+            ], 404);
+        }
+
+        $courses = $academy->courses;
+
+        return response()->json($courses, 200);
+    }
 }

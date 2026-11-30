@@ -375,8 +375,6 @@ El código de estado `201` indica que el usuario se ha creado correctamente (*Cr
 
 ---
 
----
-
 # YO:
 Ya tenemos añadido el metodo register. Como añadimos el inicio de sesión?
 
@@ -558,15 +556,12 @@ Esta opción genera los métodos necesarios para las operaciones CRUD, sin inclu
 ---
 
 # YO:
-
 Vamos a comprobar que funciona el CRUD de Academies con Postmam
 
 # CHATGPT:
-
 Vamos a realizar las pruebas utilizando Postman. Para acceder a las rutas de Academies necesitamos iniciar sesión previamente y utilizar el token de Sanctum.
 
 ## 1. Consultar todas las academias
-
 Creamos una petición:
 
 - Método: `GET`.
@@ -582,7 +577,6 @@ Al principio recibimos una respuesta `200 OK` con un array vacío:
 Esto confirma que la ruta funciona y que todavía no hay academias registradas.
 
 ## 2. Crear una academia
-
 Creamos una petición:
 
 - Método: `POST`.
@@ -605,7 +599,6 @@ Recibimos `201 Created`, con los datos de la academia creada.
 También comprobamos que `user_id` se asigna automáticamente al usuario autenticado.
 
 ## 3. Consultar una academia concreta
-
 Creamos una petición:
 
 - Método: `GET`.
@@ -617,7 +610,6 @@ Recibimos `200 OK` con los datos de la academia.
 Esto confirma que podemos consultar una academia mediante su identificador.
 
 ## 4. Actualizar una academia
-
 Creamos una petición:
 
 - Método: `PUT`.
@@ -640,7 +632,6 @@ Recibimos `200 OK` con los datos actualizados.
 También comprobamos que el `user_id` sigue siendo el mismo y que `updated_at` se ha actualizado.
 
 ## 5. Eliminar una academia
-
 Creamos una petición:
 
 - Método: `DELETE`.
@@ -660,7 +651,6 @@ Recibimos `200 OK`:
 Esto confirma que podemos eliminar una academia cuando somos sus propietarios.
 
 ## 6. Comprobar los permisos entre usuarios
-
 Para comprobar que un usuario no puede modificar ni eliminar academias de otro, registramos un segundo usuario.
 
 Creamos una petición:
@@ -695,7 +685,6 @@ Después volvemos a utilizar el primer usuario para crear una academia:
 Recibimos `201 Created`. La academia tiene el identificador `2` y pertenece al usuario `1`.
 
 ### 6.1. Intentar modificar una academia ajena
-
 Cambiamos el token de Postman por el del segundo usuario.
 
 Creamos una petición:
@@ -722,7 +711,6 @@ Recibimos `403 Forbidden`:
 Esto confirma que un usuario no puede modificar academias que pertenecen a otro usuario.
 
 ### 6.2. Intentar eliminar una academia ajena
-
 Sin cambiar el token del segundo usuario, creamos otra petición:
 
 - Método: `DELETE`.
@@ -742,11 +730,9 @@ Esto confirma que un usuario tampoco puede eliminar academias que no le pertenec
 ---
 
 # YO:
-
 Hemos terminado las comprobaciones de Postman?
 
 # CHATGPT:
-
 Sí. Hemos comprobado mediante Postman todas las operaciones CRUD y las restricciones de autorización.
 
 Los resultados obtenidos han sido:
@@ -767,15 +753,12 @@ Con estas pruebas verificamos que el CRUD de Academies funciona y que solamente 
 ---
 
 # YO:
-
 Vamos a comprobar que funciona el CRUD de Courses con Postman.
 
 # CHATGPT:
-
 Vamos a realizar las pruebas utilizando Postman. Para acceder a las rutas de Courses necesitamos iniciar sesión previamente y utilizar el token de Sanctum.
 
 ## 1. Consultar todos los cursos
-
 Creamos una petición:
 
 - Método: `GET`.
@@ -791,7 +774,6 @@ Recibimos `200 OK` con un array vacío:
 Esto confirma que la ruta funciona correctamente y que todavía no hay cursos registrados.
 
 ## 2. Crear un curso
-
 Creamos una petición:
 
 - Método: `POST`.
@@ -815,7 +797,6 @@ Recibimos `201 Created` con los datos del curso creado.
 El curso obtiene automáticamente el identificador `1` y queda asociado a la academia `2`.
 
 ## 3. Consultar un curso concreto
-
 Creamos una petición:
 
 - Método: `GET`.
@@ -827,7 +808,6 @@ Recibimos `200 OK` con los datos del curso.
 Esto confirma que podemos consultar un curso mediante su identificador.
 
 ## 4. Actualizar un curso
-
 Creamos una petición:
 
 - Método: `PUT`.
@@ -850,7 +830,6 @@ Recibimos `200 OK` con los datos actualizados.
 También comprobamos que `academy_id` permanece igual y que `updated_at` se ha actualizado.
 
 ## 5. Eliminar un curso
-
 Creamos una petición:
 
 - Método: `DELETE`.
@@ -870,7 +849,6 @@ Recibimos `200 OK`:
 Esto confirma que podemos eliminar un curso cuando somos propietarios de la academia a la que pertenece.
 
 ## 6. Comprobar los permisos entre usuarios
-
 Para comprobar que un usuario no puede modificar ni eliminar cursos de academias ajenas, volvemos a crear un curso utilizando el token del primer usuario.
 
 Creamos una petición:
@@ -894,7 +872,6 @@ Creamos una petición:
 Recibimos `201 Created`. El curso tiene el identificador `2` y pertenece a la academia `2` del usuario `1`.
 
 ### 6.1. Intentar modificar un curso ajeno
-
 Cambiamos el token de Postman por el del segundo usuario.
 
 Creamos una petición:
@@ -921,7 +898,6 @@ Recibimos `403 Forbidden`:
 Esto confirma que un usuario no puede modificar cursos pertenecientes a academias de otros usuarios.
 
 ### 6.2. Intentar eliminar un curso ajeno
-
 Sin cambiar el token del segundo usuario, creamos otra petición:
 
 - Método: `DELETE`.
@@ -941,11 +917,9 @@ Esto confirma que un usuario tampoco puede eliminar cursos que pertenecen a acad
 ---
 
 # YO:
-
 Hemos terminado las comprobaciones de Postman?
 
 # CHATGPT:
-
 Sí. Hemos comprobado mediante Postman las operaciones CRUD de Courses y las restricciones de autorización.
 
 Los resultados obtenidos han sido:
@@ -964,3 +938,1742 @@ Los resultados obtenidos han sido:
 Con estas pruebas verificamos que el CRUD de Courses funciona y que solamente los propietarios de las academias pueden modificar o eliminar sus cursos.
 
 ---
+
+# YO:
+El profesor me ha recomendado crear un controlador anidado, un controlador que maneje las mastriculas de estudiantes dentro de cursos. Como se hace eso?
+
+# CHATGPT:
+Podemos crear un controlador independiente especializado en gestionar las matrículas de estudiantes dentro de los cursos.
+
+En Laravel no se crean controladores literalmente dentro de otros controladores. Lo que haremos es crear un controlador específico para esta funcionalidad.
+
+De esta manera, organizaremos las responsabilidades:
+
+- `AcademyController`: gestionar academias.
+- `CourseController`: gestionar cursos y consultar sus estudiantes.
+- `CourseEnrollmentController`: matricular y desmatricular estudiantes en cursos.
+
+Para crearlo utilizamos Artisan:
+
+```bash
+./vendor/bin/sail artisan make:controller CourseEnrollmentController
+```
+
+# YO:
+Y que tengo que poner entonces dentro de ese controlador? Los metodos enroll y unenroll?
+
+# CHATGPT:
+Exactamente. Dentro de `CourseEnrollmentController` vamos a implementar los dos métodos encargados de gestionar las matrículas:
+
+- `enroll()`: comprobará que existen el curso y el estudiante, verificará que el usuario autenticado sea el propietario de la academia y matriculará al estudiante.
+- `unenroll()`: comprobará que el curso existe, verificará los permisos del usuario y eliminará la matrícula del estudiante.
+
+De esta manera, `CourseEnrollmentController` se encargará exclusivamente de gestionar las matrículas, manteniendo esta funcionalidad separada del CRUD de cursos.
+
+---
+
+# YO:
+Vamos a comprobar la relacion de cursos y estudiantes con Postman.
+
+# CHATGPT:
+Vamos a realizar las pruebas de las consultas, las matrículas y las desmatriculaciones.
+
+## 1. Consultar los cursos de una academia
+Creamos una petición:
+
+- Método: `GET`.
+- URL: `http://localhost/api/academy/2/courses`.
+- Authorization: `No Auth`.
+
+Recibimos `200 OK` con el curso de la academia.
+
+Esto confirma que la ruta es pública y permite consultar los cursos sin utilizar un token.
+
+## 2. Consultar los estudiantes de un curso
+Creamos una petición:
+
+- Método: `GET`.
+- URL: `http://localhost/api/course/2/students`.
+- Authorization: Bearer Token del usuario autenticado.
+
+Recibimos `200 OK` con un array vacío:
+
+```json
+[]
+```
+
+Esto confirma que la ruta funciona, aunque todavía no había estudiantes matriculados.
+
+## 3. Preparar estudiantes para las pruebas
+Como la tabla `students` estaba vacía, añadimos tres estudiantes de prueba mediante `DatabaseSeeder` y ejecutamos el seeder.
+
+Después iniciamos sesión con el usuario propietario de la academia:
+
+- Método: `POST`.
+- URL: `http://localhost/api/login`.
+- Body → raw → JSON.
+
+```json
+{
+    "email": "alvaro@example.com",
+    "password": "12345678"
+}
+```
+
+Recibimos `200 OK` y utilizamos el token devuelto para las siguientes peticiones.
+
+## 4. Matricular un estudiante
+Creamos una petición:
+
+- Método: `POST`.
+- URL: `http://localhost/api/courses/2/enroll/1`.
+- Authorization: Bearer Token del propietario.
+- Body: ninguno.
+
+Recibimos `200 OK`:
+
+```json
+{
+    "message": "Estudiante matriculado correctamente"
+}
+```
+
+La matrícula se realizó correctamente.
+
+## 5. Comprobar la matrícula
+Volvemos a consultar los estudiantes del curso:
+
+- Método: `GET`.
+- URL: `http://localhost/api/course/2/students`.
+- Authorization: Bearer Token del propietario.
+
+Recibimos `200 OK` y el estudiante matriculado aparece en el listado.
+
+## 6. Intentar matricular dos veces al mismo estudiante
+Repetimos la petición:
+
+- Método: `POST`.
+- URL: `http://localhost/api/courses/2/enroll/1`.
+- Authorization: Bearer Token del propietario.
+
+Recibimos `409 Conflict`:
+
+```json
+{
+    "message": "El estudiante ya esta matriculado en este curso"
+}
+```
+
+Esto confirma que la API impide matricular dos veces al mismo estudiante en el mismo curso.
+
+## 7. Desmatricular al estudiante
+Creamos una petición:
+
+- Método: `DELETE`.
+- URL: `http://localhost/api/courses/2/unenroll/1`.
+- Authorization: Bearer Token del propietario.
+- Body: ninguno.
+
+Recibimos `200 OK`:
+
+```json
+{
+    "message": "Estudiante desmatriculado correctamente"
+}
+```
+
+La desmatriculación se realizó correctamente.
+
+## 8. Comprobar que el estudiante ya no está matriculado
+Volvemos a consultar los estudiantes del curso:
+
+- Método: `GET`.
+- URL: `http://localhost/api/course/2/students`.
+- Authorization: Bearer Token del propietario.
+
+Recibimos `200 OK` con un array vacío:
+
+```json
+[]
+```
+
+Esto confirma que la relación de matrícula se ha eliminado correctamente.
+
+## 9. Comprobar los permisos con el segundo usuario
+Iniciamos sesión con el segundo usuario:
+
+- Email: `segundo@example.com`.
+- Contraseña: `12345678`.
+
+Recibimos `200 OK` y utilizamos su token para las siguientes pruebas.
+
+### 9.1. Intentar matricular con el segundo usuario
+Creamos una petición:
+
+- Método: `POST`.
+- URL: `http://localhost/api/courses/2/enroll/1`.
+- Authorization: Bearer Token del segundo usuario.
+- Body: ninguno.
+
+Recibimos `403 Forbidden`:
+
+```json
+{
+    "message": "No tienes permisos para matricular estudiantes en este curso"
+}
+```
+
+Esto confirma que solamente el propietario de la academia puede matricular estudiantes en sus cursos.
+
+### 9.2. Intentar desmatricular con el segundo usuario
+Creamos una petición:
+
+- Método: `DELETE`.
+- URL: `http://localhost/api/courses/2/unenroll/1`.
+- Authorization: Bearer Token del segundo usuario.
+- Body: ninguno.
+
+Recibimos `403 Forbidden`:
+
+```json
+{
+    "message": "No tienes permisos para desmatricular estudiantes de este curso"
+}
+```
+
+Esto confirma que solamente el propietario de la academia puede desmatricular estudiantes de sus cursos.
+
+---
+
+# YO:
+Creame completo para crear una coleccion Postman para que pase todas las pruebas del proyecto
+
+# CHATGPT:
+Para probar todos los requisitos del proyecto (R2, R3, R4 y R5), vamos a crear una colección de Postman que automatice las peticiones y compruebe las respuestas HTTP.
+
+La colección tendrá **29 peticiones**, organizadas por apartados. Además, creará automáticamente dos usuarios, una academia y un curso, guardando sus identificadores para utilizarlos en las siguientes peticiones.
+
+## **Colección Postman completa**
+```json
+{
+  "info": {
+    "name": "Gestión de Academias y Cursos - Pruebas API",
+    "description": "Colección ordenada para probar R2, R3, R4 y R5. Crea dos usuarios, crea automáticamente una academia y un curso, guarda sus IDs desde las respuestas y utiliza el estudiante indicado en studentId. Ejecutar en orden con Collection Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "R2 - Autenticación",
+      "item": [
+        {
+          "name": "01 - Registrar usuario propietario",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"ownerEmail\", \"propietario.postman.\" + Date.now() + \"@example.com\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Usuario registrado\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "const token = r.token || r.access_token || (r.data && r.data.token);",
+                  "if (token) pm.collectionVariables.set(\"ownerToken\", token);",
+                  "else console.warn(\"No se encontró el token. Revisa la estructura de respuesta del registro.\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Usuario propietario\",\n  \"email\": \"{{ownerEmail}}\",\n  \"password\": \"{{password}}\",\n  \"password_confirmation\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "02 - Registrar segundo usuario",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"secondEmail\", \"segundo.postman.\" + Date.now() + \"@example.com\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Segundo usuario registrado\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "const token = r.token || r.access_token || (r.data && r.data.token);",
+                  "if (token) pm.collectionVariables.set(\"secondToken\", token);",
+                  "else console.warn(\"No se encontró el token del segundo usuario.\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Segundo usuario\",\n  \"email\": \"{{secondEmail}}\",\n  \"password\": \"{{password}}\",\n  \"password_confirmation\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "03 - Comprobar acceso autenticado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "user"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 - Comprobar ruta protegida sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "R3 - Academias",
+      "item": [
+        {
+          "name": "05 - Listar academias",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/academies",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "academies"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "06 - Crear academia de pruebas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Academia creada\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "const id = r.academy ? r.academy.id : r.id;",
+                  "if (id !== undefined && id !== null) {",
+                  "    pm.collectionVariables.set(\"academyId\", String(id));",
+                  "    console.log(\"ID de academia guardado:\", id);",
+                  "} else {",
+                  "    console.error(\"No se encontró academy.id ni id en la respuesta:\", r);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/academies",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "academies"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Academia Postman\",\n  \"description\": \"Academia creada automáticamente por la colección\",\n  \"address\": \"Almería\",\n  \"phone\": \"600123456\",\n  \"email\": \"academia.postman@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "07 - Consultar academia creada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/academies/{{academyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "academies",
+                "{{academyId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "08 - Modificar academia",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/academies/{{academyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "academies",
+                "{{academyId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Academia Postman actualizada\",\n  \"description\": \"Descripción modificada desde Postman\",\n  \"address\": \"Almería\",\n  \"phone\": \"600123456\",\n  \"email\": \"academia.postman@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "09 - Segundo usuario no puede modificar academia",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/academies/{{academyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "academies",
+                "{{academyId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Intento de modificación\",\n  \"description\": \"No debe permitirse\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "R4 - Cursos",
+      "item": [
+        {
+          "name": "10 - Listar cursos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "11 - Crear curso de pruebas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Curso creado\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "const id = r.course ? r.course.id : r.id;",
+                  "if (id !== undefined && id !== null) {",
+                  "    pm.collectionVariables.set(\"courseId\", String(id));",
+                  "    console.log(\"ID de curso guardado:\", id);",
+                  "} else {",
+                  "    console.error(\"No se encontró course.id ni id en la respuesta:\", r);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"academy_id\": \"{{academyId}}\",\n  \"name\": \"Curso Postman\",\n  \"description\": \"Curso creado automáticamente por la colección\",\n  \"start_date\": \"2027-01-10\",\n  \"end_date\": \"2027-03-10\",\n  \"capacity\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12 - Consultar curso creado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "13 - Modificar curso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Curso Postman actualizado\",\n  \"description\": \"Curso modificado desde Postman\",\n  \"start_date\": \"2027-01-10\",\n  \"end_date\": \"2027-03-10\",\n  \"capacity\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "14 - Segundo usuario no puede modificar curso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Intento de modificación\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "R5 - Matrículas y estudiantes",
+      "item": [
+        {
+          "name": "15 - Consultar cursos de academia (público)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/academy/{{academyId}}/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "academy",
+                "{{academyId}}",
+                "courses"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "16 - Consultar estudiantes sin token (debe fallar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/course/{{courseId}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "course",
+                "{{courseId}}",
+                "students"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "17 - Consultar estudiantes del curso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/course/{{courseId}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "course",
+                "{{courseId}}",
+                "students"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "18 - Matricular estudiante",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}/enroll/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}",
+                "enroll",
+                "{{studentId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "19 - Comprobar estudiante matriculado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const r = pm.response.json();",
+                  "const students = Array.isArray(r) ? r : (r.students || []);",
+                  "pm.test(\"La respuesta contiene estudiantes\", function () { pm.expect(students.length).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/course/{{courseId}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "course",
+                "{{courseId}}",
+                "students"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "20 - Intentar matricularlo otra vez (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 409\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}/enroll/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}",
+                "enroll",
+                "{{studentId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "21 - Segundo usuario no puede matricular",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}/enroll/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}",
+                "enroll",
+                "{{studentId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "22 - Segundo usuario no puede desmatricular",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}/unenroll/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}",
+                "unenroll",
+                "{{studentId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "23 - Desmatricular estudiante",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}/unenroll/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}",
+                "unenroll",
+                "{{studentId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "24 - Comprobar que ya no hay estudiantes matriculados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const r = pm.response.json();",
+                  "const students = Array.isArray(r) ? r : (r.students || []);",
+                  "pm.test(\"La matrícula se ha eliminado\", function () { pm.expect(students.length).to.eql(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/course/{{courseId}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "course",
+                "{{courseId}}",
+                "students"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "25 - Matricular sin token (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}/enroll/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}",
+                "enroll",
+                "{{studentId}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "26 - Desmatricular sin token (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}/unenroll/{{studentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}",
+                "unenroll",
+                "{{studentId}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Limpieza final",
+      "item": [
+        {
+          "name": "27 - Eliminar curso de pruebas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/{{courseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "28 - Eliminar academia de pruebas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/academies/{{academyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "academies",
+                "{{academyId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "29 - Cerrar sesión del propietario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ownerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost"
+    },
+    {
+      "key": "password",
+      "value": "12345678"
+    },
+    {
+      "key": "ownerEmail",
+      "value": "propietario.postman@example.com"
+    },
+    {
+      "key": "secondEmail",
+      "value": "segundo.postman@example.com"
+    },
+    {
+      "key": "ownerToken",
+      "value": ""
+    },
+    {
+      "key": "secondToken",
+      "value": ""
+    },
+    {
+      "key": "academyId",
+      "value": ""
+    },
+    {
+      "key": "courseId",
+      "value": ""
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    }
+  ]
+}
+```
+
+## **Cómo utilizar la colección**
+1. Importar el JSON en Postman.
+2. Seleccionar **No Environment**.
+3. Comprobar que Laravel Sail está iniciado.
+4. Abrir **Runner** y ejecutar la colección completa, respetando el orden.
+
+**Importante:** la variable `studentId` está configurada como `1`, correspondiente a Álvaro López si conserva ese identificador en la base de datos. La colección crea los usuarios, la academia y el curso automáticamente, pero utiliza el estudiante que ya existe en tu seeder.
+
+Las peticiones de limpieza eliminan el curso y la academia de prueba al finalizar.

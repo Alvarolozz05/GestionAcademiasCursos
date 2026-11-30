@@ -120,4 +120,19 @@ class CourseController extends Controller
             'message'   => 'Curso eliminado correctamente'
         ], 200);
     }
+
+    public function students(string $id)
+    {
+        $course = Course::find($id);
+
+        if (!$course) {
+            return response()->json([
+                'message'   => 'Curso no encontrado'
+            ], 404);
+        }
+
+        $students = $course->students;
+
+        return response()->json($students, 200);
+    }
 }
